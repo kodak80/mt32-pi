@@ -192,19 +192,12 @@ jobs:
             ${{ env.wlan-home }}/firmware/brcmfmac43456-sdio.clm_blob \
             sdcard/firmware
 
-    - name: Cache GeneralUser GS SoundFont
-      id: cache-generaluser-gs
-      uses: actions/cache@v4
+    - name: Fetch GeneralUser GS SoundFont
+      uses: actions/checkout@v4
       with:
-        path: GeneralUser GS v1.511
-        key: cache-generaluser-gs-1.511
-
-    - name: Download GeneralUser GS SoundFont if not retrieved from cache
-      if: steps.cache-generaluser-gs.outputs.cache-hit != 'true'
-      run: |
-        sudo pip install --break-system-packages gdown
-        gdown -q https://drive.google.com/uc?id=1ypgJwuHqqXx-jeCXLRFqgBAEemJZnDrj
-        unzip "GeneralUser GS v1.511.zip"
+        repository: mrbumpy409/GeneralUser-GS
+        ref: 684543d5e5efaef08d02be50dcda8d552478fa60 # v2.0.3
+        path: GeneralUser-GS
 
     - name: Retrieve built kernels
       uses: actions/download-artifact@v4
@@ -216,9 +209,9 @@ jobs:
     - name: Add extra files to SD card directory
       run: |
         mkdir sdcard/docs
-        cp "GeneralUser GS v1.511/GeneralUser GS v1.511.sf2" sdcard/soundfonts
-        cp "GeneralUser GS v1.511/CHANGELOG.md" sdcard/docs/CHANGELOG.GeneralUserGS
-        cp "GeneralUser GS v1.511/LICENSE.txt" sdcard/docs/LICENSE.GeneralUserGS
+        cp GeneralUser-GS/GeneralUser-GS.sf2 "sdcard/soundfonts/GeneralUser GS v2.0.3.sf2"
+        cp GeneralUser-GS/documentation/CHANGELOG.md sdcard/docs/CHANGELOG.GeneralUserGS
+        cp GeneralUser-GS/documentation/LICENSE.txt sdcard/docs/LICENSE.GeneralUserGS
         cp LICENSE sdcard/docs
         cp README.md sdcard/docs
 

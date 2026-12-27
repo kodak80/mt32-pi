@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update to libmt32emu v2.8.6.
 - Update to FluidSynth v2.6.4. The FDN reverb engine is selected explicitly, as the new default engine sounds different.
 - Update to inih r63.
+- Update bundled GeneralUser GS SoundFont to v2.0.3, as v1.511 is no longer available for download.
 - Update ARM toolchains to 13.3.rel1.
 - Circle patches for gzip-compressed kernels, CP210x USB serial devices and unused USB drivers have been removed; Circle now provides equivalents.
 - The 32-bit Raspberry Pi 2 kernel is no longer gzip-compressed, as Circle only supports this for 64-bit kernels.
