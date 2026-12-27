@@ -215,6 +215,18 @@ jobs:
         cp LICENSE sdcard/docs
         cp README.md sdcard/docs
 
+    - name: Verify SD card contents
+      run: |
+        cd sdcard
+        # The firmware Makefiles don't stop on download errors, so catch missing or empty files here
+        for file in armstub8-rpi4.bin bcm27*.dtb bootcode.bin config.txt fixup*.dat kernel*.img start*.elf firmware/*; do
+          if [ ! -s "$file" ]; then
+            echo "::error::$file is missing or empty"
+            exit 1
+          fi
+        done
+        find . -type f -printf '%s ' -exec sha256sum {} \;
+
     - name: Upload SD card archive
       uses: actions/upload-artifact@v4
       with:
