@@ -9,10 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update to FluidSynth v2.3.2.
+- Update to circle-stdlib v21/Circle Step 51.1.1.
+- Update to libmt32emu v2.8.6.
+- Update to FluidSynth v2.6.4. The FDN reverb engine is selected explicitly, as the new default engine sounds different.
+- Update to inih r63.
+- Update ARM toolchains to 13.3.rel1.
+- Circle patches for gzip-compressed kernels, CP210x USB serial devices and unused USB drivers have been removed; Circle now provides equivalents.
+- The 32-bit Raspberry Pi 2 kernel is no longer gzip-compressed, as Circle only supports this for 64-bit kernels.
+- `config.txt`: set `kernel_address` for 64-bit kernels, as required by the newer Raspberry Pi firmware, and disable `initial_turbo`. **When updating by hand, replace `config.txt`, the firmware files and the kernels together.**
+- CI: update actions, and package the extra firmware files needed by newer Circle versions.
 
 ### Fixed
 
+- Audio conversion buffer was allocated with a size of zero due to an operator precedence mistake.
+- Missing null termination for overlong IP addresses in the configuration file and FTP `PORT` arguments.
 - Network (re)connect notifications could cause display sleep mode to be desynchronized with system.
 
 ## [0.13.1] - 2023-03-18
