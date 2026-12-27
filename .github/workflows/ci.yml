@@ -98,6 +98,8 @@ jobs:
 
   package:
     needs: build
+    permissions:
+      contents: write # to publish releases
     runs-on: ubuntu-latest
     env:
       boot-home: external/circle-stdlib/libs/circle/boot
@@ -243,20 +245,18 @@ jobs:
       run: cd sdcard; zip -r ../mt32-pi-${{ steps.get_version.outputs.version }}.zip *
 
     - name: Release
-      uses: docker://antonyurchenko/git-release:latest
       if: startsWith(github.ref, 'refs/tags/')
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        DRAFT_RELEASE: "false"
-        PRE_RELEASE: "false"
-        CHANGELOG_FILE: "CHANGELOG.md"
-        ALLOW_EMPTY_CHANGELOG: "false"
-      with:
-        args: |
-            mt32-pi-*.zip
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ steps.get_version.outputs.version }}
+      run: |
+        # Use this version's section of the changelog as the release notes
+        awk -v heading="## [$VERSION]" 'index($0, "## [") == 1 { show = (index($0, heading) == 1); next } show' CHANGELOG.md > release-notes.md
+        grep -q '[^[:space:]]' release-notes.md || { echo "::error::Version $VERSION is not in the changelog"; exit 1; }
+        gh release create "v$VERSION" "mt32-pi-$VERSION.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --title "mt32-pi v$VERSION" --notes-file release-notes.md
 
     - name: Notify Discord servers of release
-      if: startsWith(github.ref, 'refs/tags/')
+      if: startsWith(github.ref, 'refs/tags/') && github.repository == 'dwhinham/mt32-pi'
       run: |
         sudo pip3 install --break-system-packages keepachangelog discord-webhook
         .github/scripts/discord_notify.py ${{ secrets.MISTER_DISCORD_WEBHOOK }} ${{ steps.get_version.outputs.version }}

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-28
+
+This release is from the [kodak80/mt32-pi](https://github.com/kodak80/mt32-pi) fork. It is not an official dwhinham/mt32-pi release.
+
+When upgrading, copy the whole package to the SD card, then restore your own `mt32-pi.cfg`, `wpa_supplicant.conf`, ROMs and SoundFonts. The `mt32pi_updater.py` and `mt32pi_installer.sh` scripts still download dwhinham's releases, so do not use them to install this version.
+
 ### Changed
 
 - Update to circle-stdlib v21/Circle Step 51.1.1.
@@ -561,7 +567,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial version.
 
-[unreleased]: https://github.com/dwhinham/mt32-pi/compare/v0.13.1..HEAD
+[unreleased]: https://github.com/kodak80/mt32-pi/compare/v0.14.0..HEAD
+[0.14.0]: https://github.com/dwhinham/mt32-pi/compare/v0.13.1...kodak80:mt32-pi:v0.14.0
 [0.13.1]: https://github.com/dwhinham/mt32-pi/compare/v0.13.0..v0.13.1
 [0.13.0]: https://github.com/dwhinham/mt32-pi/compare/v0.12.1..v0.13.0
 [0.12.1]: https://github.com/dwhinham/mt32-pi/compare/v0.12.0..v0.12.1
