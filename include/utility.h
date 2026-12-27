@@ -137,9 +137,9 @@ namespace Utility
 	inline void Swap(T& ObjectA, T& ObjectB)
 	{
 		u8 Buffer[sizeof(T)];
-		memcpy(Buffer, &ObjectA, sizeof(T));
-		memcpy(&ObjectA, &ObjectB, sizeof(T));
-		memcpy(&ObjectB, Buffer, sizeof(T));
+		memcpy(Buffer, static_cast<const void*>(&ObjectA), sizeof(T));
+		memcpy(static_cast<void*>(&ObjectA), static_cast<const void*>(&ObjectB), sizeof(T));
+		memcpy(static_cast<void*>(&ObjectB), Buffer, sizeof(T));
 	}
 
 	namespace

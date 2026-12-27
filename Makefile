@@ -33,6 +33,7 @@ submodules:
 	@git submodule update --init --depth 1
 	@git -C external/circle-stdlib submodule update --init --depth 1 libs/circle libs/circle-newlib
 	@git -C external/circle-stdlib/libs/circle submodule update --init --depth 1 addon/wlan/hostap
+	@git -C external/fluidsynth submodule update --init --depth 1 gcem
 
 #
 # Configure circle-stdlib
@@ -40,11 +41,6 @@ submodules:
 $(CIRCLE_STDLIB_CONFIG) $(CIRCLE_CONFIG)&:
 	@echo "Configuring for Raspberry Pi $(RASPBERRYPI) ($(BITS) bit)"
 	$(CIRCLESTDLIBHOME)/configure --raspberrypi=$(RASPBERRYPI) --prefix=$(PREFIX)
-
-# Apply patches
-	@${APPLY_PATCH} $(CIRCLEHOME) patches/circle-45-minimal-usb-drivers.patch
-	@${APPLY_PATCH} $(CIRCLEHOME) patches/circle-45-cp210x-remove-partnum-check.patch
-	@${APPLY_PATCH} $(CIRCLEHOME) patches/circle-45-gzip-kernel.patch
 
 ifeq ($(strip $(GC_SECTIONS)),1)
 # Enable function/data sections for circle-stdlib
@@ -62,6 +58,11 @@ endif
 
 # Enable PWM audio output on GPIO 12/13 for the Pi Zero 2 W
 	@echo "DEFINE += -DUSE_PWM_AUDIO_ON_ZERO" >> $(CIRCLE_CONFIG)
+
+# Leave out USB drivers that we don't use
+	@for driver in AUDIO BLUETOOTH GAMEPAD KEYB MOUSE PRINTER TOUCHSCREEN; do \
+		echo "DEFINE += -DEXCLUDE_USB_$$driver" >> $(CIRCLE_CONFIG); \
+	done
 
 #
 # Build circle-stdlib
@@ -97,12 +98,14 @@ $(MT32EMUBUILDDIR)/.done: $(CIRCLESTDLIBHOME)/.done
 fluidsynth: $(FLUIDSYNTHBUILDDIR)/.done
 
 $(FLUIDSYNTHBUILDDIR)/.done: $(CIRCLESTDLIBHOME)/.done
-	@${APPLY_PATCH} $(FLUIDSYNTHHOME) patches/fluidsynth-2.3.2-circle.patch
+	@${APPLY_PATCH} $(FLUIDSYNTHHOME) patches/fluidsynth-2.6.4-circle.patch
 
 	@CFLAGS="$(CFLAGS_EXTERNAL)" \
+	CXXFLAGS="$(CFLAGS_EXTERNAL)" \
 	cmake -B $(FLUIDSYNTHBUILDDIR) \
 		 $(CMAKE_TOOLCHAIN_FLAGS) \
 		 -DCMAKE_C_FLAGS_RELEASE="-Ofast -fopenmp-simd" \
+		 -DCMAKE_CXX_FLAGS_RELEASE="-Ofast -fopenmp-simd" \
 		 -DCMAKE_BUILD_TYPE=Release \
 		 -DBUILD_SHARED_LIBS=OFF \
 		 -Denable-aufile=OFF \
@@ -115,6 +118,7 @@ $(FLUIDSYNTHBUILDDIR)/.done: $(CIRCLESTDLIBHOME)/.done
 		 -Denable-libinstpatch=OFF \
 		 -Denable-libsndfile=OFF \
 		 -Denable-midishare=OFF \
+		 -Denable-native-dls=OFF \
 		 -Denable-network=OFF \
 		 -Denable-oboe=OFF \
 		 -Denable-openmp=OFF \
@@ -123,10 +127,13 @@ $(FLUIDSYNTHBUILDDIR)/.done: $(CIRCLESTDLIBHOME)/.done
 		 -Denable-pipewire=OFF \
 		 -Denable-pulseaudio=OFF \
 		 -Denable-readline=OFF \
-		 -Denable-sdl2=OFF \
+		 -Denable-sdl3=OFF \
+		 -Denable-signalsmith=OFF \
+		 -Denable-systemd=OFF \
 		 -Denable-threads=OFF \
 		 -Denable-waveout=OFF \
 		 -Denable-winmidi=OFF \
+		 -Dosal=embedded \
 		 $(FLUIDSYNTHHOME) \
 		 >/dev/null
 	@cmake --build $(FLUIDSYNTHBUILDDIR) --target libfluidsynth
@@ -149,10 +156,7 @@ clean:
 #
 mrproper: clean
 # Reverse patches
-	@${REVERSE_PATCH} $(CIRCLEHOME) patches/circle-45-gzip-kernel.patch
-	@${REVERSE_PATCH} $(CIRCLEHOME) patches/circle-45-cp210x-remove-partnum-check.patch
-	@${REVERSE_PATCH} $(CIRCLEHOME) patches/circle-45-minimal-usb-drivers.patch
-	@${REVERSE_PATCH} $(FLUIDSYNTHHOME) patches/fluidsynth-2.3.2-circle.patch
+	@${REVERSE_PATCH} $(FLUIDSYNTHHOME) patches/fluidsynth-2.6.4-circle.patch
 
 # Clean circle-stdlib
 	@if [ -f $(CIRCLE_STDLIB_CONFIG) ]; then $(MAKE) -C $(CIRCLESTDLIBHOME) mrproper; fi

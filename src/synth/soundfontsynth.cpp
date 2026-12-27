@@ -200,6 +200,9 @@ bool CSoundFontSynth::Initialize()
 	fluid_settings_setnum(m_pSettings, "synth.sample-rate", static_cast<double>(m_nSampleRate));
 	fluid_settings_setint(m_pSettings, "synth.threadsafe-api", false);
 
+	// FluidSynth 2.6 changed its default reverb engine; stick to FDN, which our effects profiles were designed for
+	fluid_settings_setstr(m_pSettings, "synth.reverb.engine", "fdn");
+
 	return Reinitialize(pSoundFontPath, &FXProfile);
 }
 
