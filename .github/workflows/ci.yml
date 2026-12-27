@@ -253,7 +253,13 @@ jobs:
         # Use this version's section of the changelog as the release notes
         awk -v heading="## [$VERSION]" 'index($0, "## [") == 1 { show = (index($0, heading) == 1); next } show' CHANGELOG.md > release-notes.md
         grep -q '[^[:space:]]' release-notes.md || { echo "::error::Version $VERSION is not in the changelog"; exit 1; }
-        gh release create "v$VERSION" "mt32-pi-$VERSION.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --title "mt32-pi v$VERSION" --notes-file release-notes.md
+        # The release already exists if the tag was created from GitHub's "Draft a new release" page
+        if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+          gh release upload "v$VERSION" "mt32-pi-$VERSION.zip" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --title "mt32-pi v$VERSION" --notes-file release-notes.md
+        else
+          gh release create "v$VERSION" "mt32-pi-$VERSION.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --title "mt32-pi v$VERSION" --notes-file release-notes.md
+        fi
 
     - name: Notify Discord servers of release
       if: startsWith(github.ref, 'refs/tags/') && github.repository == 'dwhinham/mt32-pi'
