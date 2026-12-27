@@ -174,8 +174,11 @@ jobs:
       run: |
         mkdir -p sdcard/firmware
         make -C ${{ env.wlan-home }}/firmware
-        cp  ${{ env.wlan-home }}/firmware/LICENCE.broadcom_bcm43xx \
-            ${{ env.wlan-home }}/firmware/brcmfmac43430-sdio.bin \
+        # Circle no longer downloads the licence, so get it from the same firmware revision
+        firmware_rev=$(sed -n 's/^FIRMWARE ?= //p' ${{ env.wlan-home }}/firmware/Makefile)
+        wget -q -O sdcard/firmware/COPYRIGHT.firmware-nonfree \
+            "https://github.com/RPi-Distro/firmware-nonfree/raw/${firmware_rev}/debian/copyright"
+        cp  ${{ env.wlan-home }}/firmware/brcmfmac43430-sdio.bin \
             ${{ env.wlan-home }}/firmware/brcmfmac43430-sdio.txt \
             ${{ env.wlan-home }}/firmware/brcmfmac43430-sdio.clm_blob \
             ${{ env.wlan-home }}/firmware/brcmfmac43436-sdio.bin \

@@ -396,7 +396,7 @@ function list_disks {
 
 	# Search for USB-connected disks or disks which have the MMC_TYPE property that have a size >0 (are inserted)
 	for dev in /sys/block/*; do
-		if udevadm info --query=property --path="$dev" | grep -q -e ^ID_BUS=usb -e ^MMC_TYPE && [ "$(cat "$dev"/size)" -gt 0 ]; then
+		if grep -q -e ^ID_BUS=usb -e ^MMC_TYPE <<< "$(udevadm info --query=property --path="$dev")" && [ "$(cat "$dev"/size)" -gt 0 ]; then
 			name="$(cat "$dev"/device/vendor 2>/dev/null) $(cat "$dev"/device/model 2>/dev/null)"
 			dev=/dev/$(basename "$dev")
 			size=$(blockdev --getsize64 "$dev" | numfmt --to=iec-i --format=%.2f --suffix=B)
