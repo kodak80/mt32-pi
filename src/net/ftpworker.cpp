@@ -360,8 +360,7 @@ const TDirectoryListEntry* CFTPWorker::BuildDirectoryList(size_t& nOutEntries) c
 		for (size_t i = 0; i < nVolumes; ++i)
 		{
 			char VolumeName[6];
-			strncpy(VolumeName, VolumeNames[i], sizeof(VolumeName));
-			strcat(VolumeName, ":");
+			snprintf(VolumeName, sizeof(VolumeName), "%s:", VolumeNames[i]);
 
 			// Returns FR_
 			if ((Result = f_opendir(&Dir, VolumeName)) == FR_OK)
@@ -380,7 +379,7 @@ const TDirectoryListEntry* CFTPWorker::BuildDirectoryList(size_t& nOutEntries) c
 			if (VolumesAvailable[i])
 			{
 				TDirectoryListEntry& Entry = pEntries[nCurrentEntry++];
-				strncpy(Entry.Name, VolumeNames[i], sizeof(Entry.Name));
+				snprintf(Entry.Name, sizeof(Entry.Name), "%s", VolumeNames[i]);
 				Entry.Type = TDirectoryListEntryType::Directory;
 				Entry.nSize = 0;
 				Entry.nLastModifedDate = 0;
@@ -461,7 +460,8 @@ bool CFTPWorker::Port(const char* pArgs)
 		return false;
 
 	char Buffer[TextBufferSize];
-	strncpy(Buffer, pArgs, sizeof(Buffer));
+	strncpy(Buffer, pArgs, sizeof(Buffer) - 1);
+	Buffer[sizeof(Buffer) - 1] = '\0';
 
 	if (m_pDataSocket != nullptr)
 	{
