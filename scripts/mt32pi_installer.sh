@@ -23,6 +23,9 @@
 # -----------------------------------------------------------------------------
 # Changelog
 # -----------------------------------------------------------------------------
+# 0.2.1 - 2026-12-28
+# - Releases are now downloaded from the kodak80/mt32-pi fork.
+#
 # 0.2.0 - 2023-02-02
 # - Less often-selected Wi-Fi countries have been moved to a separate list.
 # - Invalid Wi-Fi countries removed from list according to driver source.
@@ -37,8 +40,8 @@
 
 set -o pipefail
 
-SCRIPT_VERSION=0.2.0
-GITHUB_API_URL="https://api.github.com/repos/dwhinham/mt32-pi/releases/latest"
+SCRIPT_VERSION=0.2.1
+GITHUB_API_URL="https://api.github.com/repos/kodak80/mt32-pi/releases/latest"
 MISTER_WPA_SUPPLICANT_CFG_PATH="/media/fat/linux/wpa_supplicant.conf"
 
 DIALOG=(dialog --no-collapse --colors --backtitle "mt32-pi Installer v$SCRIPT_VERSION")
@@ -621,7 +624,7 @@ MT-32 mode will be unavailable until you add MT-32 ROM files to the \Zb\Z4roms\Z
 
              Thankyou for using mt32-pi! \Z5<3\Zn
 
-           \Z1\Zuhttps://github.com/dwhinham/mt32-pi\Zn
+            \Z1\Zuhttps://github.com/kodak80/mt32-pi\Zn
                \Z1\Zuhttps://ko-fi.com/d0pefish\Zn
 
          Please support open source developers!

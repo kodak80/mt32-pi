@@ -86,10 +86,10 @@ except ImportError:
     # Fall back on pkg_resources when packaging is unavailable
     from pkg_resources import parse_version
 
-GITHUB_REPO = "dwhinham/mt32-pi"
+GITHUB_REPO = "kodak80/mt32-pi"
 GITHUB_API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases"
 SCRIPT_URL = f"https://github.com/{GITHUB_REPO}/raw/main/scripts/mt32pi_updater.py"
-SCRIPT_VERSION = "0.2.5"
+SCRIPT_VERSION = "0.2.6"
 
 # Config keys
 K_SECTION = "updater"
@@ -364,7 +364,7 @@ def get_current_version(ftp):
             ),
             file=sys.stderr,
         )
-        return "<unknown>"
+        return None
     return result.group(1)
 
 
@@ -393,6 +393,12 @@ def get_latest_release_info():
     except Exception:
         print_result("FAILED!", COLOR_RED)
         print("Failed to retrieve release info from GitHub.", file=sys.stderr)
+        return None
+
+    # Ignore releases that don't have a package to download (yet)
+    releases = [release for release in releases if release["assets"]]
+    if not releases:
+        print("No downloadable releases were found on GitHub.", file=sys.stderr)
         return None
 
     # Sort by version number in descending order
@@ -727,7 +733,7 @@ if __name__ == "__main__":
                 print()
                 print(
                     "The currently-installed version is:"
-                    f" {COLOR_GREEN}{current_version}{COLOR_RESET}"
+                    f" {COLOR_GREEN}{current_version or '<unknown>'}{COLOR_RESET}"
                 )
                 print(
                     "The latest release is:             "
@@ -736,8 +742,10 @@ if __name__ == "__main__":
                 print()
 
                 force_update = config.getboolean(K_SECTION, K_FORCE_UPDATE)
-                if not force_update and parse_version(current_version) >= parse_version(
-                    latest_version
+                if (
+                    not force_update
+                    and current_version
+                    and parse_version(current_version) >= parse_version(latest_version)
                 ):
                     print("Your mt32-pi is up to date.")
                     exit(0)

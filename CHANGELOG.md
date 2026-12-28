@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updater and installer: releases are now downloaded from the kodak80/mt32-pi fork. If you have an older copy of `mt32pi_updater.py`, please manually re-download it, as its self-update feature still points to dwhinham/mt32-pi.
+
+### Fixed
+
+- Updater: crash when the installed version number could not be determined, or when the latest release had no package attached yet.
+
 ## [0.14.0] - 2026-12-28
 
 This release is from the [kodak80/mt32-pi](https://github.com/kodak80/mt32-pi) fork. It is not an official dwhinham/mt32-pi release.
