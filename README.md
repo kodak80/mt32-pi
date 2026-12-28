@@ -1,18 +1,6 @@
-## Please note
+> **This is an independently maintained version of [mt32-pi][original project], which was created by Dale Whinham ([@dwhinham](https://github.com/dwhinham)).** He developed mt32-pi up to v0.13.1 and announced in the original README that further releases were unlikely. This version continues from there and keeps the bundled libraries up to date. It is not an official release, so please don't contact him for support with it. If you find mt32-pi useful, consider [supporting its creator](https://ko-fi.com/d0pefish).
 
-**It's unlikely that there will be any further releases of mt32-pi.**
-
-I have endured a sustained campaign of abuse from members of the VOGONS forum, been labelled a "clout-chaser", had threats sent to my personal email address, code been used in other projects without proper accreditation, my 3D print designs stolen and sold by faceless eBay/Etsy sellers, personal attacks made towards me when people don't get their feature request... the list goes on and on.
-
-*There is only so much I can take.*
-
-My mental health has been in decline as a direct result of this behavior; the joy of working on this project has pretty much gone. There is nothing to be gained from putting time and hard work into it any more. There is no gratitude, no encouragement - just entitled behavior and grift.
-
-To those who supported this project in the past, especially whilst I was a struggling student who needed all the uplift I could get, thank you sincerely.
-
----
-
-[![mt32-pi CI](https://github.com/dwhinham/mt32-pi/workflows/mt32-pi%20CI/badge.svg)](https://github.com/dwhinham/mt32-pi/actions?query=workflow:"mt32-pi+CI")
+[![mt32-pi CI](https://github.com/kodak80/mt32-pi/workflows/mt32-pi%20CI/badge.svg)](https://github.com/kodak80/mt32-pi/actions?query=workflow:"mt32-pi+CI")
 
 <h1 align="center">
     <img width="90%" title="mt32-pi - Baremetal synthesizer system" src="images/mt32pi_logo.svg">
@@ -92,6 +80,12 @@ Hence, please **DO NOT** work on large features and open pull requests without p
 
 Trivial changes to the code that fix issues are always welcome, as are improvements to documentation, and hardware/software compatibility reports.
 
+### Updating the bundled libraries
+
+[Circle][circle-stdlib], [Munt], [FluidSynth] and [inih] are Git submodules that point directly to their own repositories. Every week, the [Update dependencies](.github/workflows/update-dependencies.yml) workflow checks each one for a new stable release. If it finds one, it makes a branch, starts a test build and opens a pull request. Nothing is merged automatically: try the test build on a real Raspberry Pi first.
+
+If a FluidSynth update fails to build, [its patch](patches/fluidsynth-circle.patch) may need changing to suit the new version.
+
 ## ⚖️ License
 
 This project's source code is licensed under the [GNU General Public License v3.0][license].
@@ -116,7 +110,7 @@ The [mt32-pi logo] was designed by and is © Dale Whinham. The terms of use for 
 - The [Circle] and [circle-stdlib] projects for providing the best C++ baremetal framework for the Raspberry Pi.
 - The [inih] project for a nice, lightweight config file parser.
 
-[Changelog]: https://github.com/dwhinham/mt32-pi/blob/master/CHANGELOG.md
+[Changelog]: CHANGELOG.md
 [circle-stdlib]: https://github.com/smuehlst/circle-stdlib
 [Circle]: https://github.com/rsta2/circle
 [Configuration file]: https://github.com/dwhinham/mt32-pi/wiki/Configuration-file
@@ -132,16 +126,17 @@ The [mt32-pi logo] was designed by and is © Dale Whinham. The terms of use for 
 [I²S Hi-Fi DACs]: https://github.com/dwhinham/mt32-pi/wiki/I%C2%B2S-DACs
 [inih]: https://github.com/benhoyt/inih
 [LCD and OLED displays]: https://github.com/dwhinham/mt32-pi/wiki/LCD-and-OLED-displays
-[License]: https://github.com/dwhinham/mt32-pi/blob/master/LICENSE
+[License]: LICENSE
 [MiSTer FPGA]: https://github.com/dwhinham/mt32-pi/wiki/MiSTer-FPGA
 [MiSTer setup]: https://github.com/dwhinham/mt32-pi/wiki/MiSTer-FPGA%3A-Setup-and-usage
 [MT-32 synthesis]: https://github.com/dwhinham/mt32-pi/wiki/MT-32-synthesis
-[mt32-pi logo]: https://github.com/dwhinham/mt32-pi/blob/master/images/mt32pi_logo.svg
+[mt32-pi logo]: images/mt32pi_logo.svg
 [mt32-pi wiki]: https://github.com/dwhinham/mt32-pi/wiki
+[original project]: https://github.com/dwhinham/mt32-pi
 [Munt]: https://github.com/munt/munt
 [Nat (MiSTerFPGA.co.uk)]: https://misterfpga.co.uk
 [Porkchop Express (MiSTerAddons)]: https://misteraddons.com
-[Releases]: https://github.com/dwhinham/mt32-pi/releases
+[Releases]: https://github.com/kodak80/mt32-pi/releases
 [Ricardo Saraiva (UltimateMiSTer.com)]: https://ultimatemister.com
 [Roland GS]: https://en.wikipedia.org/wiki/Roland_GS
 [Roland MT-32]: https://en.wikipedia.org/wiki/Roland_MT-32

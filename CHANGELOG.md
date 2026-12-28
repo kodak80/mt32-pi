@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- CI: weekly checks for new releases of circle-stdlib, libmt32emu, FluidSynth and inih.
+
 ### Changed
 
 - Updater and installer: releases are now downloaded from the kodak80/mt32-pi fork. If you have an older copy of `mt32pi_updater.py`, please manually re-download it, as its self-update feature still points to dwhinham/mt32-pi.

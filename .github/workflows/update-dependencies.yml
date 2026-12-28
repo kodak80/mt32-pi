@@ -1,0 +1,45 @@
+name: Update dependencies
+
+on:
+  schedule:
+    - cron: "23 19 * * 0" # Weekly
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-dependencies.yml
+      - .github/scripts/update_dependency.sh
+
+permissions:
+  actions: write # to start test builds
+  contents: write # to push update branches
+  pull-requests: write
+
+jobs:
+  update:
+    name: ${{ matrix.path }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: external/circle-stdlib # Includes Circle and the Raspberry Pi firmware version
+            tags: ^v[0-9]+(\.[0-9]+)*$
+          - path: external/fluidsynth
+            tags: ^v[0-9]+(\.[0-9]+)+$
+          - path: external/inih
+            tags: ^r[0-9]+$
+          - path: external/munt
+            tags: ^munt_[0-9]+(_[0-9]+)+$
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: kodak80
+          GIT_AUTHOR_EMAIL: 33971012+kodak80@users.noreply.github.com
+          GIT_COMMITTER_NAME: kodak80
+          GIT_COMMITTER_EMAIL: 33971012+kodak80@users.noreply.github.com
+        run: .github/scripts/update_dependency.sh "${{ matrix.path }}" '${{ matrix.tags }}'
