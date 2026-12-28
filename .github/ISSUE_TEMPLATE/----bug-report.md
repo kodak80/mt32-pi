@@ -8,24 +8,17 @@ labels: bug
 
 <!--
 
-                                          >>> 🛑 STOP! 🛑 <<<
+This is the independently maintained kodak80/mt32-pi. Please don't contact the
+original author, dwhinham, for support with this version.
 
-Do you need help with mt32-pi?
-If so, please DO NOT OPEN AN ISSUE HERE.
-
-Issues are for reproducible bug reports and feature requests.
-Requests for support and "how-to" questions may be closed without notice.
-
-If you have a question:
-- Read the FAQ: https://github.com/dwhinham/mt32-pi/wiki/FAQ
-- Read the wiki pages: https://github.com/dwhinham/mt32-pi/wiki
-- If you can't find an answer, open a new Q&A topic in the Discussions area:
-  https://github.com/dwhinham/mt32-pi/discussions/categories/q-a
+Before opening an issue, check whether the original documentation has the answer:
+- FAQ: https://github.com/dwhinham/mt32-pi/wiki/FAQ
+- Wiki: https://github.com/dwhinham/mt32-pi/wiki
 -->
 
 ## Hardware and software
 
-- **mt32-pi version:** _e.g. v0.10.0_
+- **mt32-pi version:** _e.g. v0.14.0_
 - **Raspberry Pi model:** _e.g. Raspberry Pi 3 Model B+_
 - **HATs:** _e.g. Pi-MIDI_
 - **USB devices:** _e.g. None_
@@ -53,7 +46,7 @@ _A clear and concise description of the behavior you expected._
 <summary>Click to expand</summary>
 
 ```ini
-Paste the contents of your mt32-pi.cfg here.
+Paste the contents of your mt32-pi.cfg here. Remove any passwords first.
 ```
 </details>
 

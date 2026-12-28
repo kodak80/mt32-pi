@@ -1,5 +1,5 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: ❓ Support and Discussion forum
-    url: https://github.com/dwhinham/mt32-pi/discussions
-    about: Please ask and answer questions here
+  - name: 📚 Documentation
+    url: https://github.com/dwhinham/mt32-pi/wiki
+    about: The original mt32-pi wiki, which covers setup, supported hardware and common questions

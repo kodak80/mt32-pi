@@ -8,19 +8,12 @@ labels: enhancement
 
 <!--
 
-                                          >>> 🛑 STOP! 🛑 <<<
+This is the independently maintained kodak80/mt32-pi. Please don't contact the
+original author, dwhinham, for support with this version.
 
-Do you need help with mt32-pi?
-If so, please DO NOT OPEN AN ISSUE HERE.
-
-Issues are for reproducible bug reports and feature requests.
-Requests for support and "how-to" questions may be closed without notice.
-
-If you have a question:
-- Read the FAQ: https://github.com/dwhinham/mt32-pi/wiki/FAQ
-- Read the wiki pages: https://github.com/dwhinham/mt32-pi/wiki
-- If you can't find an answer, open a new Q&A topic in the Discussions area:
-  https://github.com/dwhinham/mt32-pi/discussions/categories/q-a
+Before opening an issue, check whether the original documentation has the answer:
+- FAQ: https://github.com/dwhinham/mt32-pi/wiki/FAQ
+- Wiki: https://github.com/dwhinham/mt32-pi/wiki
 -->
 
 ## Is your feature request related to a problem? Please describe.

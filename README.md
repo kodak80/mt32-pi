@@ -68,15 +68,11 @@ More detailed documentation for mt32-pi can now be found over at the [mt32-pi wi
 
 Take a look at our [FAQ] page for answers to the most common questions about mt32-pi.
 
-If you need some help with mt32-pi and the wiki doesn't answer your questions, head over to the [discussions] area and feel free to start a topic.
-
-> ⚠ **Note**: Please don't use the Issues area to ask for help - Issues are intended for reproducible bug reports and feature requests. Thank you!
+If you need some help with mt32-pi and the wiki doesn't answer your questions, open an [issue][Issues]. Please don't ask for help with this version in the original project.
 
 ## ❤️ Contributing
 
-This project is generally quite stable and very usable, but still considered by its author to be in early stages of development.
-
-Hence, please **DO NOT** work on large features and open pull requests without prior discussion. There is a strong possibility that work-in-progress code for proposed features already exists, but may not yet be public, and your work will have to be rejected.
+Please open an [issue][Issues] to discuss large features before you start work on a pull request.
 
 Trivial changes to the code that fix issues are always welcome, as are improvements to documentation, and hardware/software compatibility reports.
 
@@ -115,7 +111,6 @@ The [mt32-pi logo] was designed by and is © Dale Whinham. The terms of use for 
 [Circle]: https://github.com/rsta2/circle
 [Configuration file]: https://github.com/dwhinham/mt32-pi/wiki/Configuration-file
 [Control surface]: https://github.com/dwhinham/mt32-pi/wiki/Control-surface
-[Discussions]: https://github.com/dwhinham/mt32-pi/discussions
 [Edu Arana (Arananet)]: https://www.arananet.net/pedidos
 [FAQ]: https://github.com/dwhinham/mt32-pi/wiki/FAQ
 [FluidSynth]: http://www.fluidsynth.org
@@ -125,6 +120,7 @@ The [mt32-pi logo] was designed by and is © Dale Whinham. The terms of use for 
 [GPIO MIDI interface]: https://github.com/dwhinham/mt32-pi/wiki/GPIO-MIDI-interface
 [I²S Hi-Fi DACs]: https://github.com/dwhinham/mt32-pi/wiki/I%C2%B2S-DACs
 [inih]: https://github.com/benhoyt/inih
+[Issues]: https://github.com/kodak80/mt32-pi/issues
 [LCD and OLED displays]: https://github.com/dwhinham/mt32-pi/wiki/LCD-and-OLED-displays
 [License]: LICENSE
 [MiSTer FPGA]: https://github.com/dwhinham/mt32-pi/wiki/MiSTer-FPGA
